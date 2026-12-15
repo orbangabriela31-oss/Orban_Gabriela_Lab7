@@ -1,0 +1,54 @@
+@url = http://localhost:5123/api/shoplists
+
+### Toate listele
+GET {{url}}
+
+### Creare (201)
+# @name prima
+POST {{url}}
+Content-Type: application/json
+
+{"description":"Lapte și pâine","date":"2026-12-19T10:00:00","budget":35}
+
+### Căutare
+GET {{url}}/search?text=lapte
+
+### Detalii
+GET {{url}}/{{prima.response.body.$.id}}
+
+### Modificare (204)
+PUT {{url}}/{{prima.response.body.$.id}}
+Content-Type: application/json
+
+{"id":{{prima.response.body.$.id}},"description":"Lapte și ouă","date":"2026-12-19T11:00:00","budget":40}
+
+### Adăugați și trageți în jos în aplicație
+# @name aDoua
+POST {{url}}
+Content-Type: application/json
+
+{"description":"Weekend","date":"2026-12-20T10:00:00"}
+
+### Duplicat (409)
+POST {{url}}
+Content-Type: application/json
+
+{"description":"Weekend","date":"2026-12-20T10:00:00"}
+
+### Duplicat la editare (409)
+PUT {{url}}/{{prima.response.body.$.id}}
+Content-Type: application/json
+
+{"id":{{prima.response.body.$.id}},"description":"Weekend","date":"2026-12-20T10:00:00"}
+
+### Descriere invalidă (400)
+POST {{url}}
+Content-Type: application/json
+
+{"description":" "}
+
+### Ștergere (204)
+DELETE {{url}}/{{prima.response.body.$.id}}
+
+###
+DELETE {{url}}/{{aDoua.response.body.$.id}}
